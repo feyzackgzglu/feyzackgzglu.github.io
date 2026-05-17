@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feyza Açıkgözoğlu — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d1117;
+  --bg2:#161b22;
+  --bg3:#1c2128;
+  --accent:#c084fc;
+  --accent2:#a855f7;
+  --accent3:#7c3aed;
+  --text:#e6edf3;
+  --text2:#8b949e;
+  --border:rgba(192,132,252,0.18);
+  --border2:rgba(192,132,252,0.08);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Outfit',sans-serif;
+  min-height:100vh;
+  line-height:1.6;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.4;
+}
+.page{max-width:960px;margin:0 auto;padding:2.5rem 2rem 6rem;position:relative;z-index:1}
+
+/* HERO */
+.hero{
+  padding:4rem 0 3rem;
+  border-bottom:0.5px solid var(--border2);
+  margin-bottom:3.5rem;
+}
+.hero-tag{
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.2em;
+  color:var(--accent2);
+  text-transform:uppercase;
+  margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:8px;
+}
+.hero-tag::before{content:'<';opacity:0.5}
+.hero-tag::after{content:'/ >';opacity:0.5}
+.hero h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(3rem,6vw,4.8rem);
+  line-height:1.0;
+  color:var(--text);
+  margin-bottom:1rem;
+  letter-spacing:-0.02em;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--accent);
+  text-shadow:0 0 40px rgba(192,132,252,0.2);
+}
+.hero-sub{
+  font-size:1rem;
+  color:var(--text2);
+  font-weight:300;
+  max-width:560px;
+  line-height:1.7;
+  margin-bottom:1.5rem;
+}
+.status-row{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.status-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'DM Mono',monospace;
+  font-size:11px;color:var(--accent2);
+  background:rgba(192,132,252,0.06);
+  border:0.5px solid var(--border);
+  padding:5px 12px;border-radius:20px;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(192,132,252,0.4)}50%{opacity:0.6;box-shadow:0 0 0 4px rgba(192,132,252,0)}}
+
+/* CONTACT */
+.contact-row{
+  display:flex;gap:1.5rem;flex-wrap:wrap;
+  margin-bottom:3.5rem;
+  padding-bottom:3rem;
+  border-bottom:0.5px solid var(--border2);
+}
+.contact-item{
+  display:flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;
+  font-size:12px;color:var(--text2);
+  text-decoration:none;
+  transition:color 0.15s;
+}
+.contact-item:hover{color:var(--accent)}
+.c-icon{width:16px;height:16px;color:var(--accent2);flex-shrink:0;}
+
+/* SECTION */
+.section{margin-bottom:4rem}
+.section-label{
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.25em;
+  color:var(--accent2);
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:12px;
+}
+.section-label::before{content:'';width:20px;height:1px;background:var(--accent2);opacity:0.5;}
+.section-label::after{content:'';flex:1;height:0.5px;background:var(--border2);}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border2);border-radius:12px;overflow:hidden;border:0.5px solid var(--border2);}
+.card{
+  background:var(--bg2);
+  padding:1.4rem 1.5rem;
+  position:relative;overflow:hidden;
+  transition:background 0.2s;
+}
+.card:hover{background:var(--bg3)}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+  opacity:0;transition:opacity 0.2s;
+}
+.card:hover::before{opacity:1}
+.card-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--accent3);margin-bottom:0.8rem;letter-spacing:0.1em;}
+.card-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:6px;}
+.card-desc{font-size:12.5px;color:var(--text2);line-height:1.55;font-weight:300;}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{display:grid;grid-template-columns:100px 1px 1fr;gap:0 1.5rem;}
+.tl-date{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--text2);text-align:right;padding-top:3px;line-height:1.5;padding-bottom:2.5rem;}
+.tl-line{width:1px;background:linear-gradient(180deg,var(--accent) 0%,rgba(192,132,252,0.1) 100%);position:relative;}
+.tl-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--bg);
+  box-shadow:0 0 0 4px rgba(192,132,252,0.15);
+  position:absolute;top:2px;left:50%;transform:translateX(-50%);
+}
+.tl-content{padding-bottom:2.5rem;}
+.tl-company{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.tl-role{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);margin-bottom:8px;}
+.tl-desc{font-size:12.5px;color:var(--text2);line-height:1.6;font-weight:300;}
+.tl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.tl-tag{
+  font-family:'DM Mono',monospace;font-size:10px;
+  padding:3px 8px;
+  background:rgba(192,132,252,0.06);
+  border:0.5px solid var(--border);
+  border-radius:4px;color:var(--accent2);
+}
+
+/* SKILLS */
+.skills-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.skill{
+  font-family:'DM Mono',monospace;font-size:11.5px;
+  padding:6px 14px;border-radius:6px;
+  border:0.5px solid var(--border2);
+  background:var(--bg2);color:var(--text2);
+  transition:all 0.15s;cursor:default;
+}
+.skill:hover{background:var(--bg3);border-color:var(--border);color:var(--text)}
+.skill.main{background:rgba(192,132,252,0.07);border-color:var(--border);color:var(--accent2);}
+.skill.main:hover{background:rgba(192,132,252,0.14);color:var(--accent)}
+
+/* CERTS */
+.cert-grid{display:flex;flex-direction:column;gap:1px;background:var(--border2);border-radius:12px;overflow:hidden;border:0.5px solid var(--border2);}
+.cert{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;background:var(--bg2);
+  font-size:13px;color:var(--text);font-weight:300;
+  transition:background 0.15s;
+}
+.cert:hover{background:var(--bg3)}
+.cert-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;opacity:0.6;}
+.cert-src{margin-left:auto;font-family:'DM Mono',monospace;font-size:10px;color:var(--text2);white-space:nowrap;}
+
+/* LANGS */
+.lang-grid{display:flex;gap:1rem;flex-wrap:wrap;}
+.lang-card{
+  flex:1;min-width:140px;
+  background:var(--bg2);border:0.5px solid var(--border2);
+  border-radius:10px;padding:1rem 1.2rem;
+}
+.lang-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px;}
+.lang-lvl{font-family:'DM Mono',monospace;font-size:10px;color:var(--accent2);letter-spacing:0.1em;}
+.lang-bar{height:2px;background:rgba(255,255,255,0.06);border-radius:2px;margin-top:12px;}
+.lang-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+
+/* REF */
+.ref{
+  display:flex;align-items:center;gap:1rem;
+  background:var(--bg2);border:0.5px solid var(--border2);
+  border-radius:12px;padding:1.2rem 1.5rem;
+}
+.ref-av{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(192,132,252,0.1);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'DM Serif Display',serif;
+  font-size:14px;color:var(--accent2);flex-shrink:0;
+}
+.ref-name{font-size:13.5px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.ref-title{font-size:12px;color:var(--text2);margin-bottom:4px;font-weight:300;}
+.ref-email{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);}
+
+/* FOOTER */
+.footer{
+  border-top:0.5px solid var(--border2);
+  padding-top:2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-name{font-family:'DM Serif Display',serif;font-size:18px;color:var(--text);opacity:0.35;}
+.footer-year{font-family:'DM Mono',monospace;font-size:11px;color:var(--text2);}
+
+.glow-top{
+  position:fixed;top:-200px;left:50%;transform:translateX(-50%);
+  width:600px;height:400px;
+  background:radial-gradient(ellipse,rgba(192,132,252,0.04) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+</style>
+</head>
+<body>
+<div class="glow-top"></div>
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-tag">portfolio · 2026</div>
+    <h1>Feyza<br><em>Açıkgözoğlu</em></h1>
+    <p class="hero-sub">Computer engineering student building real things — from autonomous UAV systems to telemedicine platforms. Passionate about AI, mobile development, and secure software.</p>
+    <div class="status-row">
+      <span class="status-badge"><span class="dot"></span> Intern @ Simsoft · Ankara</span>
+      <span class="status-badge">Graduating 2026</span>
+    </div>
+  </div>
+
+  <div class="contact-row">
+    <a class="contact-item" href="mailto:feyza.ackgzgluu@gmail.com">
+      <svg class="c-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+      feyza.ackgzgluu@gmail.com
+    </a>
+    <span class="contact-item">
+      <svg class="c-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+      +90 505 016 40 33
+    </span>
+    <span class="contact-item">
+      <svg class="c-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+      feyzackgzglu
+    </span>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Odak Alanları</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-num">01</div>
+        <div class="card-title">AI & Autonomous Systems</div>
+        <div class="card-desc">Python & OpenCV ile İHA tespit modeli. TEKNOFEST 15. sıra.</div>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <div class="card-title">Mobile Development</div>
+        <div class="card-desc">.NET MAUI ile iOS/Android. Swift ile native iOS uygulamaları.</div>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <div class="card-title">Secure API Design</div>
+        <div class="card-desc">JWT, şifreleme, IDOR & concurrency. Güvenli backend mimarisi.</div>
+      </div>
+      <div class="card">
+        <div class="card-num">04</div>
+        <div class="card-title">Full-Stack Web</div>
+        <div class="card-desc">ASP.NET, REST API, SignalR ile gerçek zamanlı sistemler.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Deneyim</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Feb 2026<br>Devam</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-company">Simsoft Computer Technologies · Bilkent Cyberpark</div>
+          <div class="tl-role">Software Developer Intern</div>
+          <div class="tl-desc">Telemedicine platformu Climed üzerinde ASP.NET, REST API ve .NET MAUI geliştirme. SignalR ile gerçek zamanlı iletişim, Agora ile video akışı, Iyzico ile ödeme entegrasyonu. JWT yönetimi, kimlik şifreleme ve güvenli API tasarımı konularında üretim ortamında deneyim.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">ASP.NET</span><span class="tl-tag">.NET MAUI</span><span class="tl-tag">SignalR</span><span class="tl-tag">Iyzico</span><span class="tl-tag">JWT</span><span class="tl-tag">SQL Server</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2024<br>Devam</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-company">SİMURG Combat UAV Team</div>
+          <div class="tl-role">AI & Autonomous Systems — Yazılım Bölümü</div>
+          <div class="tl-desc">Otonom İHA tespit modeli için özel veri seti derlendi, Python ve OpenCV ile model eğitildi. TEKNOFEST 2024'te 15. sıraya ulaşıldı.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Python</span><span class="tl-tag">OpenCV</span><span class="tl-tag">TEKNOFEST</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Teknolojiler</div>
+    <div class="skills-grid">
+      <span class="skill main">C#</span>
+      <span class="skill main">ASP.NET</span>
+      <span class="skill main">.NET MAUI</span>
+      <span class="skill main">Python</span>
+      <span class="skill main">Swift</span>
+      <span class="skill main">React Native</span>
+      <span class="skill">SignalR</span>
+      <span class="skill">REST API</span>
+      <span class="skill">SQL Server</span>
+      <span class="skill">OpenCV</span>
+      <span class="skill">Docker</span>
+      <span class="skill">Git & GitHub</span>
+      <span class="skill">XAML</span>
+      <span class="skill">C++</span>
+      <span class="skill">Matlab</span>
+      <span class="skill">JWT / Auth</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Sertifikalar</div>
+    <div class="cert-grid">
+      <div class="cert"><span class="cert-dot"></span> iOS 26 &amp; Swift 6: Mobile Apps from Beginner to Advanced <span class="cert-src">Udemy</span></div>
+      <div class="cert"><span class="cert-dot"></span> React Native <span class="cert-src">Coursera · 2025</span></div>
+      <div class="cert"><span class="cert-dot"></span> Principles of UX/UI Design <span class="cert-src">Coursera · 2025</span></div>
+      <div class="cert"><span class="cert-dot"></span> Defense Industry Technologies Program <span class="cert-src">SSB · 2025</span></div>
+      <div class="cert"><span class="cert-dot"></span> Python OpenCV: From Zero to Expert <span class="cert-src">Udemy</span></div>
+      <div class="cert"><span class="cert-dot"></span> Machine Learning With Python <span class="cert-src">Coursera · 2023</span></div>
+      <div class="cert"><span class="cert-dot"></span> Python for Data Science, AI &amp; Development <span class="cert-src">Coursera · 2023</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Diller</div>
+    <div class="lang-grid">
+      <div class="lang-card">
+        <div class="lang-name">Türkçe</div>
+        <div class="lang-lvl">Native</div>
+        <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">İngilizce</div>
+        <div class="lang-lvl">B2+ · Upper-Intermediate</div>
+        <div class="lang-bar"><div class="lang-fill" style="width:75%"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">Almanca</div>
+        <div class="lang-lvl">A1 · Beginner</div>
+        <div class="lang-bar"><div class="lang-fill" style="width:12%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Referans</div>
+    <div class="ref">
+      <div class="ref-av">Vİ</div>
+      <div>
+        <div class="ref-name">Prof. Dr. Veysi İşler</div>
+        <div class="ref-title">Co-Founder, Simsoft Computer Technologies</div>
+        <div class="ref-email">Veysi@simsoft.com.tr</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="footer-name">Feyza Açıkgözoğlu</span>
+    <span class="footer-year">© 2026 — All rights reserved</span>
+  </div>
+
+</div>
+</body>
+</html>
